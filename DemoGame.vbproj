@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>DemoGame</RootNamespace>
+    <StartupObject>DemoGame.Program</StartupObject>
+    <Configurations>Release;Debug;Development;Shipping</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Development|AnyCPU' ">
+    <DefineDebug>true</DefineDebug>
+    <OutputPath>bin\Development\</OutputPath>
+    <BaseOutputPath>bin\Development\</BaseOutputPath>
+    <OutputPathInBin>DemoGame-Development-64\</OutputPathInBin>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Shipping|AnyCPU' ">
+    <DefineDebug>false</DefineDebug>
+    <OutputPath>bin\Shipping\</OutputPath>
+    <BaseOutputPath>bin\Shipping\</BaseOutputPath>
+    <OutputPathInBin>DemoGame-Shipping-64\</OutputPathInBin>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DefineDebug>false</DefineDebug>
+    <OutputPath>bin\Release\net8.0\</OutputPath>
+    <BaseOutputPath>bin\Release\</BaseOutputPath>
+    <OutputPathInBin>DemoGame-Release-64\</OutputPathInBin>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DefineDebug>true</DefineDebug>
+    <OutputPath>bin\Debug\net8.0\</OutputPath>
+    <BaseOutputPath>bin\Debug\</BaseOutputPath>
+    <OutputPathInBin>DemoGame-Debug-64\</OutputPathInBin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="LAGE">
+      <HintPath>..\LAGE\bin\Debug\net8.0\LAGE.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="SDL2.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Test\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SFML.Net" Version="2.6.1" />
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="7.0.0" />
+  </ItemGroup>
+</Project>
